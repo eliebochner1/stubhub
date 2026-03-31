@@ -1,0 +1,13 @@
+services:
+  bus-alert:
+    build: .
+    image: bus-alert:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    # Persist logs across restarts
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
